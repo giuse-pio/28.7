@@ -23,5 +23,11 @@
             Email = email;
             Telefono = telefono;
         }
+
+        public override string ToString()
+        {
+            return $"nome: {Nome}, cognome: {Cognome}, codice fiscale: {CodiceFiscale}";
+        }
+
     }
 }

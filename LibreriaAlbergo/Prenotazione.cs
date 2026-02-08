@@ -34,44 +34,80 @@
             Camera = camera;
             Servizi = servizi;
         }
-        public void SchedaRiassuntivaDellaPrenotazione(Prenotazione prenotazione)
-        {
-            Console.WriteLine($"\nScheda Riassuntiva Prenotazione:\n" +
-                $"Numero Prenotazione: {prenotazione.NumeroPrenotazione}\n" +
-                $"Anno: {prenotazione.Anno}\n" +
-                $"Data Prenotazione: {prenotazione.DataPrenotazione.ToShortDateString()}\n" +
-                $"Data Dal: {prenotazione.DataDal.ToShortDateString()}\n" +
-                $"Data Al: {prenotazione.DataAl.ToShortDateString()}\n" +
-                $"Tariffa Giornaliera: {prenotazione.TariffaGiornaliera}\n" +
-                $"Caparra: {prenotazione.Caparra}\n" +
-                $"Cliente: {prenotazione.Cliente.Nome} {prenotazione.Cliente.Cognome}\n" +
-                $"Camera Numero: {prenotazione.Camera.NumeroCamera}\n" +
-                $"Servizi Aggiuntivi:");
 
-            foreach (Servizio servizio in prenotazione.Servizi)
+        public float CalcolaCostoTotale()
+        {
+            float soggiorno = TariffaGiornaliera * (DataAl - DataDal).Days;
+            float servizi = 0;
+
+            foreach (Servizio s in Servizi)
             {
-                Console.WriteLine($"\nServizio: {servizio.Descrizione}\n" +
-                    $" Data: {servizio.Data.ToShortDateString()}\n" +
-                    $" Quantità: {servizio.Quantita}\n" +
-                    $"Prezzo Unitario: {servizio.PrezzoUnitario}");
+                servizi += s.PrezzoUnitario * s.Quantita;
             }
+
+            return soggiorno + servizi;
         }
 
-        public void SchedaRiassuntivaDeiCostiDellaPrenotazione()
+        public override string ToString()
+        {
+            return "Prenotazione " + NumeroPrenotazione + "/" + Anno +
+                   " | Cliente: " + Cliente.Nome + " " + Cliente.Cognome +
+                   " | Camera: " + Camera.NumeroCamera +
+                   " | Dal " + DataDal.ToShortDateString() +
+                   " al " + DataAl.ToShortDateString();
+        }
+
+
+        public string SchedaRiassuntivaDeiCostiDellaPrenotazione()
         {
             float costoSoggiorno = TariffaGiornaliera * (DataAl - DataDal).Days;
             float costoServizi = 0;
+
             foreach (Servizio servizio in Servizi)
             {
                 costoServizi += servizio.PrezzoUnitario * servizio.Quantita;
             }
+
             float costoTotale = costoSoggiorno + costoServizi;
-            Console.WriteLine($"\nScheda Riassuntiva Costi Prenotazione:\n" +
-                $"Costo Soggiorno: {costoSoggiorno}\n" +
-                $"Costo Servizi Aggiuntivi: {costoServizi}\n" +
-                $"Caparra Versata: {Caparra}\n" +
-                $"Costo Totale Prenotazione: {costoTotale}");
+
+            string testo = "";
+            testo += "Scheda Riassuntiva Costi Prenotazione:\n";
+            testo += "Costo Soggiorno: " + costoSoggiorno + "\n";
+            testo += "Costo Servizi Aggiuntivi: " + costoServizi + "\n";
+            testo += "Caparra Versata: " + Caparra + "\n";
+            testo += "Costo Totale Prenotazione: " + costoTotale + "\n";
+
+            return testo;
         }
+
+
+        public string SchedaRiassuntivaDellaPrenotazione()
+        {
+            string testo = "";
+
+            testo += "Scheda Riassuntiva Prenotazione:\n";
+            testo += "Numero Prenotazione: " + NumeroPrenotazione + "\n";
+            testo += "Anno: " + Anno + "\n";
+            testo += "Data Prenotazione: " + DataPrenotazione.ToShortDateString() + "\n";
+            testo += "Data Dal: " + DataDal.ToShortDateString() + "\n";
+            testo += "Data Al: " + DataAl.ToShortDateString() + "\n";
+            testo += "Tariffa Giornaliera: " + TariffaGiornaliera + "\n";
+            testo += "Caparra: " + Caparra + "\n";
+            testo += "Cliente: " + Cliente.Nome + " " + Cliente.Cognome + "\n";
+            testo += "Camera Numero: " + Camera.NumeroCamera + "\n";
+            testo += "Servizi Aggiuntivi:\n";
+
+            foreach (Servizio servizio in Servizi)
+            {
+                testo += "- " + servizio.Descrizione + "\n";
+                testo += "  Data: " + servizio.Data.ToShortDateString() + "\n";
+                testo += "  Quantità: " + servizio.Quantita + "\n";
+                testo += "  Prezzo Unitario: " + servizio.PrezzoUnitario + "\n";
+            }
+
+            return testo;
+        }
+
 
     }
 }

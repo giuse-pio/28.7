@@ -49,19 +49,19 @@ namespace _28._7
             prenotazione.Servizi.Add(servizio1);
             prenotazione.Servizi.Add(servizio2);
 
-            albergo.AggiungiPrenotazione(prenotazione);
+            albergo.Prenotazioni.Add(prenotazione);
 
             albergo.ElencoPersoneAlbergo();
 
             albergo.RicercaPrenotazionePerAnnoENumero(2024, 1);
 
-            albergo.RicercaPrenotazionePerNomeCognomeODataPrenotazione("Mario", "Rossi", DateTime.Now);
+            albergo.RicercaPrenotazionePerNomeCognomeOData("Mario", "Rossi", DateTime.Now);
 
             foreach (Prenotazione p in albergo.Prenotazioni)
             {
-                p.SchedaRiassuntivaDellaPrenotazione(p);
-
                 p.SchedaRiassuntivaDeiCostiDellaPrenotazione();
+
+                p.SchedaRiassuntivaDellaPrenotazione();
             }
 
 

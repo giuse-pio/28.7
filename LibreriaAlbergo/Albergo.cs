@@ -17,47 +17,36 @@
             Prenotazioni = prenotazioni;
         }
 
-        public void AggiungiPrenotazione(Prenotazione prenotazione)
-        {
-            Prenotazioni.Add(prenotazione);
-            //Console.WriteLine("Prenotazione Aggiunta");
-        }
+       
 
-        public void RicercaPrenotazionePerAnnoENumero(int anno, int numeroPrenotazione)
+        public Prenotazione RicercaPrenotazionePerAnnoENumero(int anno, int numero)
         {
-            Prenotazione prenotazioneTrovata = new Prenotazione();
-            foreach (Prenotazione prenotazione in Prenotazioni)
-            {
-                if (prenotazione.Anno == anno && prenotazione.NumeroPrenotazione == numeroPrenotazione)
-                {
-                    prenotazioneTrovata = prenotazione;
-                    break;
-                }
-            }
-            if (prenotazioneTrovata != null)
-            {
-                Console.WriteLine($"\nPrenotazione trovata: \n" +
-                    $"Numero {prenotazioneTrovata.NumeroPrenotazione}\n" +
-                    $" Anno {prenotazioneTrovata.Anno}\n" +
-                    $"Cliente {prenotazioneTrovata.Cliente.Nome} {prenotazioneTrovata.Cliente.Cognome}");
-            }
-            else
-            {
-                Console.WriteLine("\nPrenotazione non trovata.");
-            }
-        }
+            Prenotazione trovata = new();
 
-        public void RicercaPrenotazionePerNomeCognomeODataPrenotazione(string nome, string cognome, DateTime dataPrenotazione)
-        {
-            Prenotazione prenotazione = new Prenotazione();
             foreach (Prenotazione p in Prenotazioni)
             {
-                if ((p.Cliente.Nome == nome && p.Cliente.Cognome == cognome) || p.DataPrenotazione.Date == dataPrenotazione.Date)
+                if (p.Anno == anno && p.NumeroPrenotazione == numero)
                 {
-                    prenotazione = p;
+                    trovata = p;
                     break;
                 }
             }
+            return trovata;
+        }
+
+        public List<Prenotazione> RicercaPrenotazionePerNomeCognomeOData(string nome, string cognome, DateTime data)
+        {
+            List<Prenotazione> risultati = new List<Prenotazione>();
+
+            foreach (Prenotazione p in Prenotazioni)
+            {
+                if ((p.Cliente.Nome == nome && p.Cliente.Cognome == cognome)
+                    || p.DataPrenotazione.Date == data.Date)
+                {
+                    risultati.Add(p);
+                }
+            }
+            return risultati;
         }
 
         public void ElencoPersoneAlbergo()
@@ -68,6 +57,14 @@
                 Console.WriteLine($"{cliente.Nome} {cliente.Cognome}");
             }
         }
+
+        public override string ToString()
+        {
+            return $"Camere: {Camere.Count}\n " +
+                   $"Clienti: {Clienti.Count}\n"  +
+                   $"Prenotazioni:{Prenotazioni.Count}\n";
+        }
+
 
     }
 }

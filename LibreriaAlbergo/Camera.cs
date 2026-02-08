@@ -1,21 +1,34 @@
-﻿namespace LibreriaAlbergo
+﻿using static System.Runtime.InteropServices.JavaScript.JSType;
+
+namespace LibreriaAlbergo
 {
     public class Camera
     {
         public int NumeroCamera { get; set; }
 
-        public string Descizione { get; set; }
+        public string Descrizione { get; set; }
 
         public string Tipologia { get; set; } //singola/Doppia
+
+        public List<Prenotazione> Prenotazioni { get; set; } = new List<Prenotazione>();
 
         public Camera()
         {
         }
-        public Camera(int numeroCamera, string descizione, string tipologia)
+        public Camera(int numeroCamera, string descrizione, string tipologia)
         {
             NumeroCamera = numeroCamera;
-            Descizione = descizione;
+            Descrizione = descrizione;
             Tipologia = tipologia;
+        }
+
+        public override string ToString()
+        {
+            return $"{NumeroCamera} {Descrizione} {Tipologia}";
+        }
+        public void AggiungiPrenotazione(Prenotazione p)
+        {
+            Prenotazioni.Add(p);
         }
     }
 }

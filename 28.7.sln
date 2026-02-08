@@ -1,11 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36429.23 d17.14
+VisualStudioVersion = 17.14.36429.23
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "28.7", "28.7\28.7.csproj", "{33163288-0287-4912-8842-66D59C8283C1}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibreriaAlbergo", "LibreriaAlbergo\LibreriaAlbergo.csproj", "{7E5EF8EF-BBE6-409D-8499-ECB615636A58}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestAlbergo", "TestAlbergo\TestAlbergo.csproj", "{3C1196B7-1E14-489F-84C9-1C702D0C4EB0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{7E5EF8EF-BBE6-409D-8499-ECB615636A58}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7E5EF8EF-BBE6-409D-8499-ECB615636A58}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7E5EF8EF-BBE6-409D-8499-ECB615636A58}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3C1196B7-1E14-489F-84C9-1C702D0C4EB0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C1196B7-1E14-489F-84C9-1C702D0C4EB0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C1196B7-1E14-489F-84C9-1C702D0C4EB0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C1196B7-1E14-489F-84C9-1C702D0C4EB0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
